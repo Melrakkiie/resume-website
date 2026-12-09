@@ -1,6 +1,7 @@
 export default {
-  // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
-  ssr: false,
+  // Pre-render the page at build time (nuxt generate) so that link previews
+  // and crawlers get the content instead of "Loading...": https://go.nuxtjs.dev/ssr-mode
+  ssr: true,
 
   // Target: https://go.nuxtjs.dev/config-target
   target: "static",
@@ -20,10 +21,32 @@ export default {
     meta: [
       { charset: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { hid: "description", name: "description", content: "" },
+      {
+        hid: "description",
+        name: "description",
+        content:
+          "Aurore Langelier, freelance software engineer in Nantes: backend (Go, Node.js, Python) and full-stack development.",
+      },
+      { hid: "og:title", property: "og:title", content: "Aurore Langelier, Software Engineer" },
+      {
+        hid: "og:description",
+        property: "og:description",
+        content:
+          "Freelance software engineer in Nantes: backend (Go, Node.js, Python) and full-stack development.",
+      },
       { name: "format-detection", content: "telephone=no" },
     ],
-    link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+    link: [
+      { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+      // Loaded here rather than with @import in the page: once the page is
+      // pre-rendered, all styles are merged into one block and the @import is lost
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css?family=Oswald|Roboto:400,700&display=swap",
+      },
+    ],
   },
 
   // Global CSS: https://go.nuxtjs.dev/config-css

@@ -1,12 +1,60 @@
 <template>
-  <body>
+  <main class="page">
     <div class="title">
       <h1 class="title-h1">Aurore Langelier</h1>
       <h2 class="title-h2">Software Engineer</h2>
+      <p class="title-status">Freelance · Nantes, France · Remote friendly</p>
 
       <title-icons />
     </div>
     <div class="container">
+      <div class="timeline-item" date-is="September 2025 - Today">
+        <h1>Personal projects &amp; freelance preparation</h1>
+        <div class="wrapper-columns">
+          <div class="left-column div1">
+            <p>
+              Personal break, then back to hands-on development and agentic AI
+              workflows (Claude Code).
+            </p>
+            <div class="block">
+              <a href="https://tamiyo.alangelier.com/" target="_blank">Tamiyo</a>:
+              full-stack Magic: The Gathering collection manager, live in
+              production.
+              <ul>
+                <li>
+                  Go REST API with a layered, domain-based architecture
+                  documented through ADRs
+                </li>
+                <li>
+                  Third-party API integrations (Scryfall, Commander Spellbook,
+                  ECB exchange rates) and daily background sync jobs
+                </li>
+                <li>
+                  Unit and integration testing (testcontainers), CI and
+                  coverage reporting
+                </li>
+                <li>
+                  React/TypeScript front with types generated from the OpenAPI
+                  spec
+                </li>
+              </ul>
+            </div>
+            <p>
+              <a href="https://github.com/Melrakkiie/desk_companion" target="_blank"
+                >Desk Companion</a
+              >: ESP32 device reacting to PC activity (Claude Code sessions, git,
+              music, games) through event hooks over Wi-Fi.
+            </p>
+          </div>
+          <div class="right-column div2">
+            <p><br />Golang, Gin, PostgreSQL, Docker</p>
+            <p><br />TypeScript, React, Vite, TanStack Query</p>
+            <p><br />GitHub Actions, testcontainers</p>
+            <p><br />C++/Arduino, ESP32, Claude Code</p>
+          </div>
+        </div>
+      </div>
+
       <div class="timeline-item" date-is="January 2023 - August 2025">
         <h1>
           <b-link href="https://www.leboncoin.fr/" target="_blank"
@@ -20,15 +68,15 @@
               Backend engineer in charge of the secure transaction lifecycle for
               the vehicle marketplace.
             </p>
-            <p>
+            <div class="block">
                 Architected and implemented the secured payment feature
                 <ul>
                   <li>From classified ad eligibility to user-to-user checkout</li>
                   <li>Sending notifications based on the ad lifecycle</li>
                 </ul>
-            </p>
+            </div>
             <p>
-              Help architect and implement legacy distributed monolith into
+              Helped architect and implement legacy distributed monolith into
               Go-based microservices.
             </p>
             <p>
@@ -61,9 +109,9 @@
                 >Experis</b-link
               >
             </p>
-            <p>Human-size team : 4 devs, 1 data scientist, 1 PO.</p>
+            <p>Human-size team: 4 devs, 1 data scientist, 1 PO.</p>
             <p>
-              Powee : a product focused on improving IT support for Manpower
+              Powee: a product focused on improving IT support for Manpower
               agents through a chat bot answering questions, searching through
               knowledge bases and handling tickets.
             </p>
@@ -82,7 +130,7 @@
           <div class="right-column div2">
             <p></p>
             <p><br />SCRUM, Git</p>
-            <p><br />NodeJS, Express, Postgresl, Dialogflow, GCP</p>
+            <p><br />NodeJS, Express, PostgreSQL, Dialogflow, GCP</p>
             <p><br />Vue.js, HTML/CSS, GCP</p>
             <p><br />Python, Flask, GCP</p>
           </div>
@@ -123,7 +171,7 @@
           <div class="left-column div1">
             <p>Full stack developer in a 12 people startup.</p>
             <p>
-              Design and development of two web apps: SASS tool for creating
+              Design and development of two web apps: SaaS tool for creating
               data visualizations and "changelog as a service".
             </p>
             <p>
@@ -161,7 +209,7 @@
         </div>
       </div>
     </div>
-  </body>
+  </main>
 </template>
 
 <script>
@@ -175,7 +223,6 @@ export default {
 };
 </script>
 <style scoped>
-@import url("https://fonts.googleapis.com/css?family=Oswald|Roboto:400,700");
 
 .wrapper-columns {
   display: flex;
@@ -206,7 +253,13 @@ export default {
   opacity: 1;
 }
 
-body {
+@media (hover: none) {
+  .div2 {
+    opacity: 1;
+  }
+}
+
+.page {
   font-size: 14px;
   line-height: 1.5;
 }
@@ -246,6 +299,13 @@ p {
   color: rgba(0, 0, 0, 0.7);
 }
 
+.title-status {
+  text-align: center;
+  font-family: "Roboto", sans-serif;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 0.25em;
+}
+
 .title-icons {
   font-size: 1.5em;
   text-align: center;
@@ -265,8 +325,14 @@ p {
   border-left: 2px solid rgba(0, 0, 0, 0.3);
 }
 
-.timeline-item p {
+.timeline-item p,
+.timeline-item .block {
   font-size: 1rem;
+}
+
+.block {
+  font-family: "Roboto", sans-serif;
+  margin-bottom: 1rem;
 }
 
 .timeline-item::before {
